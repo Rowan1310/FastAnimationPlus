@@ -1,0 +1,149 @@
+﻿{
+    /*********
+    ** In-game messages
+    *********/
+    "mod-paused": "Animaciones rápidas en pausa; las animaciones se reproducirán a velocidad normal. Pulsa {{keybind}} de nuevo para reanudarlas.",
+    "mod-unpaused": "Animaciones rápidas reanudadas; las animaciones se reproducirán a las velocidades configuradas. Pulsa {{keybind}} de nuevo para pausarlas.",
+
+
+    /*********
+    ** Generic Mod Config Menu UI
+    *********/
+    /****
+    ** 'General Options' section
+    ****/
+    "config.general-options": "Opciones Generales",
+
+    "config.disable-eat-prompt.name": "Desactivar aviso de comer/beber",
+    "config.disable-eat-prompt.tooltip": "Si desea omitir el aviso de confirmación que le pregunta si quiere comer/beber algo.",
+
+    /****
+    ** 'Player Animation Speeds' section
+    ****/
+    "config.animation-speeds": "Velocidades de animación de los jugadores",
+
+    "config.eat-or-drink.name": "Comer/beber",
+    "config.eat-or-drink.tooltip": "La rapidez con la que comes y bebes. Por defecto {{defaultValue}}x.",
+
+    "config.fish.name": "Pescar",
+    "config.fish.tooltip": "La velocidad con la que lanzas y carreteas cuando pescas (no afecta al minijuego). Por defecto {{defaultValue}}x, sugerencia {{suggestedValue}}x.",
+
+    "config.harvest.name": "Cosechar",
+    "config.harvest.tooltip": "La rapidez con la que se recogen los cultivos y el forraje a mano. Por defecto {{defaultValue}}x.",
+
+    "config.hold-up-item.name": "Sostener objeto",
+    "config.hold-up-item.tooltip": "La velocidad con la que sostienes un objeto en alto. Por defecto, {{defaultValue}}x.",
+
+    // TODO
+    "config.horse-flute.name": "Play Horse Flute",
+    "config.horse-flute.tooltip": "How fast you play the horse flute. Default {{defaultValue}}x.",
+
+    "config.milk.name": "Ordeñar",
+    "config.milk.tooltip": "La rapidez con la que se utiliza la cubeta lechera. Por defecto {{defaultValue}}x.",
+
+    "config.mount.name": "Montar/Desmontar",
+    "config.mount.tooltip": "La rapidez con la que se montan/desmontan los caballos (incluidas las monturas personalizadas como el Tractor Mod). Por defecto {{defaultValue}}x.",
+
+    "config.read-book.name": "Leer libro",
+    "config.read-book.tooltip": "La velocidad con la que lees libros. Por defecto, {{defaultValue}}x.",
+
+    "config.shear.name": "Esquilar",
+    "config.shear.tooltip": "La rapidez con la que se utilizan las tijeras de esquilar. Por defecto {{defaultValue}}x.",
+
+    "config.slingshot.name": "Usar tirachinas",
+    "config.slingshot.tooltip": "La velocidad con la que tensas el tirachinas. Por defecto, {{defaultValue}}x, valor sugerido {{suggestedValue}}x.",
+
+    "config.tool.name": "Girar herramientas",
+    "config.tool.tooltip": "La rapidez con la que se giran las herramientas (excepto las armas y la caña de pescar). Por defecto {{defaultValue}}x, sugerencia {{suggestedValue}}x.",
+
+    "config.use-totem.name": "Usar tótem",
+    "config.use-totem.tooltip": "La velocidad con la que usas un tótem. Por defecto, {{defaultValue}}x.",
+
+    "config.weapon.name": "Girar armas",
+    "config.weapon.tooltip": "La rapidez con la que se mueven las armas. Por defecto {{defaultValue}}x, sugerencia {{suggestedValue}}x.",
+
+    /****
+    ** 'World Animation Speeds' section
+    ****/
+    "config.world-speeds": "Velocidad de animación del mundo",
+
+    "config.break-geodes.name": "Romper geodas",
+    "config.break-geodes.tooltip": "La rapidez con la que el herrero rompe las geodas para ti. Por defecto {{defaultValue}}x.",
+
+    "config.bus.name": "Bus de Pam",
+    "config.bus.tooltip": "Lo rápido que Pam conduce su autobús hacia y desde el desierto. Por defecto {{defaultValue}}x.",
+
+    "config.casino-slots.name": "Tragamonedas del casino",
+    "config.casino-slots.tooltip": "La rapidez con la que giran las tragamonedas del casino. Por defecto {{defaultValue}}x.",
+
+    "config.fade.name": "Fundido",
+    "config.fade.tooltip": "La velocidad con la que la pantalla se funde a negro y vuelve a aparecer. Por defecto, {{defaultValue}}x.",
+
+    "config.fishing-text.name": "Texto del minijuego de pesca",
+    "config.fishing-text.tooltip": "La velocidad a la que se reproducen las animaciones de texto del minijuego de pesca, como «¡GOLPE!» y «¡PERFECTO!». Por defecto, {{defaultValue}}x.",
+
+    "config.fishing-treasure.name": "Cofre del tesoro de pesca",
+    "config.fishing-treasure.tooltip": "La velocidad con la que abres un cofre del tesoro de pesca. Por defecto, {{defaultValue}}x.",
+
+    "config.forge.name": "Forja",
+    "config.forge.tooltip": "La velocidad a la que funciona la forja del volcán. Por defecto, {{defaultValue}}x.",
+
+    "config.open-chest.name": "Abrir cofre",
+    "config.open-chest.tooltip": "La velocidad con la que abres cofres. Por defecto, {{defaultValue}}x.",
+
+    "config.parrot-express.name": "Expreso de los loros",
+    "config.parrot-express.tooltip": "La velocidad a la que se desplaza el expreso de los loros. Por defecto, {{defaultValue}}x.",
+
+    "config.prize-ticket-machine.name": "Máquina de tickets de premio",
+    "config.prize-ticket-machine.tooltip": "La velocidad a la que la máquina de tickets de premio de Lewis acepta un ticket y entrega un objeto. Por defecto, {{defaultValue}}x.",
+
+    "config.tailor.name": "Sastrería",
+    "config.tailor.tooltip": "La velocidad a la que funciona la máquina de coser. Por defecto, {{defaultValue}}x.",
+
+    "config.tree-fall.name": "Caída de árboles",
+    "config.tree-fall.tooltip": "La rapidez con la que caen los árboles después de cortarlos. Por defecto {{defaultValue}}x, sugerencia {{suggestedValue}}x.",
+
+    "config.wheel-spin.name": "Giro de la ruleta",
+    "config.wheel-spin.tooltip": "La velocidad a la que gira el minijuego de la ruleta en la Feria de Stardew Valley. Por defecto, {{defaultValue}}x.",
+
+    /****
+    ** 'UI Animation Speeds' section
+    ****/
+    "config.ui-speeds": "Velocidad de animación de la interfaz de usuario",
+
+    "config.dialogue-typing.name": "Velocidad de escritura de los diálogos",
+    "config.dialogue-typing.tooltip": "La velocidad a la que aparece el texto en los cuadros de diálogo. Por defecto, {{defaultValue}}x.",
+
+    "config.open-dialogue-box.name": "Abrir cuadro de diálogo",
+    "config.open-dialogue-box.tooltip": "La velocidad con la que se abren los cuadros de diálogo. Por defecto, {{defaultValue}}x.",
+
+    "config.shipping-menu.name": "Transiciones del menú de envíos",
+    "config.shipping-menu.tooltip": "La velocidad con la que el menú de envíos realiza las transiciones entre pantallas. Por defecto, {{defaultValue}}x.",
+
+    "config.title-menu.name": "Transiciones del menú de título",
+    "config.title-menu.tooltip": "La rapidez con la que el menú de títulos pasa de una pantalla a otra. Por defecto {{defaultValue}}x.",
+
+    "config.load-game-blink.name": "Parpadeo al cargar juego",
+    "config.load-game-blink.tooltip": "La rapidez con la que se produce el retraso del parpadeo de la ranura después de hacer clic en una ranura de carga-guardado. Por defecto {{defaultValue}}x.",
+
+    /****
+    ** 'Pause Mod' section
+    ****/
+    // TODO
+    "config.pause-mod-section": "Pause mod",
+
+    "config.mod-paused.name": "Pausar temporalmente",
+    "config.mod-paused.tooltip": "Indica si el mod está pausado temporalmente para que todas las animaciones se reproduzcan a velocidad normal. Esto solo se aplica durante la sesión actual.",
+
+    "config.pause-mod.name": "Tecla de pausa",
+    "config.pause-mod.tooltip": "La combinación de teclas que pausa temporalmente el mod para que todas las animaciones se reproduzcan a velocidad normal. Al pulsarla de nuevo, el mod se reanudará.",
+
+    /****
+    ** 'Experimental' section
+    ****/
+    "config.experimental": "Opciones experimentales",
+    "config.experimental-warning": "Estas opciones aún no son del todo estables y pueden causar problemas como bloqueos y cuelgues. No se recomienda activar ninguna de ellas.",
+
+    "config.event.name": "Secuencias de eventos",
+    "config.event.tooltip": "La velocidad a la que se reproducen las cinemáticas de los eventos. Por defecto, {{defaultValue}}x; sugerido, {{suggestedValue}}x."
+}
