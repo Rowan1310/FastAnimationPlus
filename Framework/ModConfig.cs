@@ -70,6 +70,9 @@ internal class ModConfig
     /// <summary>The speed multiplier for the casino slots minigame.</summary>
     public float CasinoSlotsSpeed { get; set; } = 8;
 
+    /// <summary>The speed multiplier for the crane game minigame.</summary>
+    public float CraneGameSpeed { get; set; } = 1;
+
     /// <summary>The speed multiplier for the screen fade to black.</summary>
     public float FadeSpeed { get; set; } = 4;
 
