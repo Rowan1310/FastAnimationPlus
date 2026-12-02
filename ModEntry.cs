@@ -202,6 +202,8 @@ internal class ModEntry : Mod
             yield return new BreakingGeodeHandler(config.BreakGeodeSpeed);
         if (config.CasinoSlotsSpeed > 1)
             yield return new CasinoSlotsHandler(config.CasinoSlotsSpeed);
+        if (config.CraneGameSpeed > 1)
+            yield return new CraneGameHandler(config.CraneGameSpeed);
         if (config.Experimental_EventSpeed > 1)
             yield return new EventHandler(config.Experimental_EventSpeed);
         if (config.FadeSpeed > 1)
