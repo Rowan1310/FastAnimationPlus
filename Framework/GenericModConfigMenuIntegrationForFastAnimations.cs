@@ -179,6 +179,14 @@ internal class GenericModConfigMenuIntegrationForFastAnimations : IGenericModCon
                 max: maxSpeed
             )
             .AddNumberField(
+                name: I18n.Config_CraneGame_Name,
+                tooltip: () => I18n.Config_CraneGame_Tooltip(defaultValue: defaultConfig.CraneGameSpeed),
+                get: config => config.CraneGameSpeed,
+                set: (config, value) => config.CraneGameSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
                 name: I18n.Config_Fade_Name,
                 tooltip: () => I18n.Config_Fade_Tooltip(defaultValue: defaultConfig.FadeSpeed),
                 get: config => config.FadeSpeed,
@@ -218,6 +226,116 @@ internal class GenericModConfigMenuIntegrationForFastAnimations : IGenericModCon
                 min: minSpeed,
                 max: maxSpeed
             )
+            .AddNumberField(
+                name: I18n.Config_ParrotExpress_Name,
+                tooltip: () => I18n.Config_ParrotExpress_Tooltip(defaultValue: defaultConfig.ParrotExpressSpeed),
+                get: config => config.ParrotExpressSpeed,
+                set: (config, value) => config.ParrotExpressSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_PrizeTicketMachine_Name,
+                tooltip: () => I18n.Config_PrizeTicketMachine_Tooltip(defaultValue: defaultConfig.PrizeTicketMachineSpeed),
+                get: config => config.PrizeTicketMachineSpeed,
+                (config, value) => config.PrizeTicketMachineSpeed = value,
+                minSpeed,
+                maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_Tailor_Name,
+                tooltip: () => I18n.Config_Tailor_Tooltip(defaultValue: defaultConfig.TailorSpeed),
+                get: config => config.TailorSpeed,
+                set: (config, value) => config.TailorSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_TreeFall_Name,
+                tooltip: () => I18n.Config_TreeFall_Tooltip(defaultValue: defaultConfig.TreeFallSpeed, suggestedValue: 3),
+                get: config => config.TreeFallSpeed,
+                set: (config, value) => config.TreeFallSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_WheelSpin_Name,
+                tooltip: () => I18n.Config_WheelSpin_Tooltip(defaultValue: defaultConfig.WheelSpinSpeed),
+                get: config => config.WheelSpinSpeed,
+                set: (config, value) => config.WheelSpinSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+
+            .AddSectionTitle(I18n.Config_UiSpeeds)
+            .AddNumberField(
+                name: I18n.Config_DialogueTyping_Name,
+                tooltip: () => I18n.Config_DialogueTyping_Tooltip(defaultValue: defaultConfig.DialogueTypeSpeed),
+                get: config => config.DialogueTypeSpeed,
+                set: (config, value) => config.DialogueTypeSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_OpenDialogueBox_Name,
+                tooltip: () => I18n.Config_OpenDialogueBox_Tooltip(defaultValue: defaultConfig.OpenDialogueBoxSpeed),
+                get: config => config.OpenDialogueBoxSpeed,
+                set: (config, value) => config.OpenDialogueBoxSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_ShippingMenu_Name,
+                tooltip: () => I18n.Config_ShippingMenu_Tooltip(defaultValue: defaultConfig.ShippingMenuTransitionSpeed),
+                get: config => config.ShippingMenuTransitionSpeed,
+                set: (config, value) => config.ShippingMenuTransitionSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_TitleMenu_Name,
+                tooltip: () => I18n.Config_TitleMenu_Tooltip(defaultValue: defaultConfig.TitleMenuTransitionSpeed),
+                get: config => config.TitleMenuTransitionSpeed,
+                set: (config, value) => config.TitleMenuTransitionSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+            .AddNumberField(
+                name: I18n.Config_LoadGameBlink_Name,
+                tooltip: () => I18n.Config_LoadGameBlink_Tooltip(defaultValue: defaultConfig.LoadGameBlinkSpeed),
+                get: config => config.LoadGameBlinkSpeed,
+                set: (config, value) => config.LoadGameBlinkSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            )
+
+            .AddSectionTitle(I18n.Config_PauseModSection)
+            .AddCheckbox(
+                name: I18n.Config_ModPaused_Name,
+                tooltip: I18n.Config_ModPaused_Tooltip,
+                get: _ => this.IsModPaused(),
+                set: (_, value) => this.SetModPaused(value)
+            )
+            .AddKeyBinding(
+                name: I18n.Config_PauseMod_Name,
+                tooltip: I18n.Config_PauseMod_Tooltip,
+                get: config => config.PauseModKey,
+                set: (config, value) => config.PauseModKey = value
+            )
+
+            .AddSectionTitle(I18n.Config_Experimental)
+            .AddParagraph(I18n.Config_ExperimentalWarning)
+            .AddNumberField(
+                name: I18n.Config_Event_Name,
+                tooltip: () => I18n.Config_Event_Tooltip(defaultValue: defaultConfig.Experimental_EventSpeed, suggestedValue: 4),
+                get: config => config.Experimental_EventSpeed,
+                set: (config, value) => config.Experimental_EventSpeed = value,
+                min: minSpeed,
+                max: maxSpeed
+            );
+    }
+}
+)
             .AddNumberField(
                 name: I18n.Config_ParrotExpress_Name,
                 tooltip: () => I18n.Config_ParrotExpress_Tooltip(defaultValue: defaultConfig.ParrotExpressSpeed),
