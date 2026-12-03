@@ -1,25 +1,12 @@
-﻿{
-    /*********
-    ** In-game messages
-    *********/
+{
     "mod-paused": "Fast Animations paused; animations will play at default speed. Press {{keybind}} again to unpause it.",
     "mod-unpaused": "Fast Animations resumed; animations will play at configured speeds. Press {{keybind}} again to pause it.",
 
-
-    /*********
-    ** Generic Mod Config Menu UI
-    *********/
-    /****
-    ** 'General Options' section
-    ****/
     "config.general-options": "General Options",
 
     "config.disable-eat-prompt.name": "Disable eat/drink prompt",
     "config.disable-eat-prompt.tooltip": "Whether to skip the confirmation prompt asking if you really want to eat/drink something.",
 
-    /****
-    ** 'Player Animation Speeds' section
-    ****/
     "config.animation-speeds": "Player Animation Speeds",
 
     "config.eat-or-drink.name": "Eat/drink",
@@ -61,9 +48,6 @@
     "config.weapon.name": "Swing weapon",
     "config.weapon.tooltip": "How fast you swing your weapons. Default {{defaultValue}}x, suggested {{suggestedValue}}x.",
 
-    /****
-    ** 'World Animation Speeds' section
-    ****/
     "config.world-speeds": "World Animation Speeds",
 
     "config.break-geodes.name": "Break geodes",
@@ -74,6 +58,9 @@
 
     "config.casino-slots.name": "Casino slots",
     "config.casino-slots.tooltip": "How fast the casino slots turn. Default {{defaultValue}}x.",
+
+    "config.crane-game.name": "Crane game",
+    "config.crane-game.tooltip": "How fast the movie theater crane game runs. Default {{defaultValue}}x.",
 
     "config.fade.name": "Fade",
     "config.fade.tooltip": "How fast the screen fades to black and fades back in. Default {{defaultValue}}x.",
@@ -105,9 +92,6 @@
     "config.wheel-spin.name": "Wheel spin",
     "config.wheel-spin.tooltip": "How fast the Stardew Valley Fair wheel minigame spins. Default {{defaultValue}}x.",
 
-    /****
-    ** 'UI Animation Speeds' section
-    ****/
     "config.ui-speeds": "UI Animation Speeds",
 
     "config.dialogue-typing.name": "Dialogue typing",
@@ -125,9 +109,6 @@
     "config.load-game-blink.name": "Load game blink",
     "config.load-game-blink.tooltip": "How fast the blinking-slot delay happens after you click a load-save slot. Default {{defaultValue}}x.",
 
-    /****
-    ** 'Pause Mod' section
-    ****/
     "config.pause-mod-section": "Pause mod",
 
     "config.mod-paused.name": "Paused temporarily",
@@ -136,9 +117,6 @@
     "config.pause-mod.name": "Pause key",
     "config.pause-mod.tooltip": "The keybind which temporarily pauses the mod, so all animations play at the default speed. Pressing it again will unpause the mod.",
 
-    /****
-    ** 'Experimental' section
-    ****/
     "config.experimental": "Experimental options",
     "config.experimental-warning": "These options aren't fully stable yet, and may cause issues like freezes and crashes. Enabling any of these isn't recommended.",
 
