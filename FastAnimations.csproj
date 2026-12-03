@@ -5,11 +5,12 @@
     <Nullable>enable</Nullable>
     <Version>1.16.2</Version>
     <RootNamespace>Pathoschild.Stardew.FastAnimations</RootNamespace>
+    <ModZipPath>$(MSBuildProjectDirectory)/_releases</ModZipPath>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
-    <PackageReference Include="Pathoschild.Stardew.ModTranslationClassBuilder" Version="2.2.1" />
+    <PackageReference Include="Pathoschild.Stardew.ModTranslationClassBuilder" Version="1.0.1" />
   </ItemGroup>
 
   <Import Project="Common\Common.projitems" Label="Shared" />
