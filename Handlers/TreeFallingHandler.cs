@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
@@ -10,20 +11,16 @@ using StardewValley.TerrainFeatures;
 namespace Pathoschild.Stardew.FastAnimations.Handlers;
 
 /// <summary>Handles the falling-tree animation.</summary>
-/// <remarks>See game logic in <see cref="Tree.tickUpdate"/>.</remarks>
 internal sealed class TreeFallingHandler : BaseAnimationHandler
 {
-    /*********
-    ** Fields
-    *********/
-    /// <summary>The trees in the current location.</summary>
     private Dictionary<Vector2, TerrainFeature> Trees = [];
 
+    private readonly List<KeyValuePair<Vector2, TerrainFeature>> FallingTrees = [];
 
-    /*********
-    ** Public methods
-    *********/
-    /// <inheritdoc />
+    private int TicksUntilNextScan;
+
+    private const int ScanIntervalTicks = 4;
+
     public TreeFallingHandler(float multiplier)
         : base(multiplier)
     {
@@ -31,41 +28,60 @@ internal sealed class TreeFallingHandler : BaseAnimationHandler
             this.UpdateTreeCache(Game1.currentLocation);
     }
 
-    /// <inheritdoc />
     public override void OnNewLocation(GameLocation location)
     {
         this.UpdateTreeCache(location);
     }
 
-    /// <inheritdoc />
     public override bool TryApply(int playerAnimationId)
     {
+        if (!Context.IsWorldReady)
+            return false;
+
+        if (this.TicksUntilNextScan <= 0)
+        {
+            this.RefreshFallingTrees();
+            this.TicksUntilNextScan = ScanIntervalTicks - 1;
+        }
+        else
+        {
+            this.TicksUntilNextScan--;
+        }
+
+        if (this.FallingTrees.Count == 0)
+            return false;
+
+        Rectangle visibleTiles = TileHelper.GetVisibleArea();
+        GameTime gameTime = Game1.currentGameTime;
         bool applied = false;
 
-        if (Context.IsWorldReady)
+        for (int i = this.FallingTrees.Count - 1; i >= 0; i--)
         {
-            GameTime gameTime = Game1.currentGameTime;
+            KeyValuePair<Vector2, TerrainFeature> pair = this.FallingTrees[i];
+            TerrainFeature tree = pair.Value;
 
-            foreach (TerrainFeature tree in this.GetFallingTrees())
+            if (tree.Location is null || !this.IsFalling(tree))
             {
-                applied |= this.ApplySkipsWhile(() =>
-                {
-                    tree.tickUpdate(gameTime);
-
-                    return tree.Location is not null;
-                });
+                this.FallingTrees.RemoveAt(i);
+                continue;
             }
+
+            if (!visibleTiles.Contains((int)pair.Key.X, (int)pair.Key.Y))
+                continue;
+
+            applied |= this.ApplySkipsWhile(() =>
+            {
+                tree.tickUpdate(gameTime);
+                return tree.Location is not null;
+            });
+
+            if (tree.Location is null || !this.IsFalling(tree))
+                this.FallingTrees.RemoveAt(i);
         }
 
         return applied;
     }
 
-
-    /*********
-    ** Private methods
-    *********/
-    /// <summary>Update the cached list of trees in the current location.</summary>
-    /// <param name="location">The location to check.</param>
     private void UpdateTreeCache(GameLocation location)
     {
         this.Trees =
@@ -87,26 +103,37 @@ internal sealed class TreeFallingHandler : BaseAnimationHandler
                 select pair
             )
             .ToDictionary(p => p.Key, p => p.Value.Value);
+
+        this.FallingTrees.Clear();
+        this.TicksUntilNextScan = 0;
     }
 
-    /// <summary>Get all trees in the current location which are currently falling.</summary>
-    private IEnumerable<TerrainFeature> GetFallingTrees()
+    private void RefreshFallingTrees()
     {
+        this.FallingTrees.Clear();
+
         Rectangle visibleTiles = TileHelper.GetVisibleArea();
+
         foreach (KeyValuePair<Vector2, TerrainFeature> pair in this.Trees)
         {
-            if (visibleTiles.Contains((int)pair.Key.X, (int)pair.Key.Y))
+            if (
+                visibleTiles.Contains((int)pair.Key.X, (int)pair.Key.Y)
+                && this.IsFalling(pair.Value)
+                && pair.Value.Location is not null
+            )
             {
-                bool isFalling = pair.Value switch
-                {
-                    Tree tree => tree.falling.Value,
-                    FruitTree tree => tree.falling.Value,
-                    _ => false
-                };
-
-                if (isFalling && pair.Value.Location != null)
-                    yield return pair.Value;
+                this.FallingTrees.Add(pair);
             }
         }
+    }
+
+    private bool IsFalling(TerrainFeature feature)
+    {
+        return feature switch
+        {
+            Tree tree => tree.falling.Value,
+            FruitTree tree => tree.falling.Value,
+            _ => false
+        };
     }
 }
