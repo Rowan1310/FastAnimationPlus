@@ -1,5 +1,5 @@
+
 using System.Collections.Generic;
-using System.Linq;
 using Microsoft.Xna.Framework;
 using Pathoschild.Stardew.FastAnimations.Framework;
 using StardewValley;
@@ -9,76 +9,81 @@ using SObject = StardewValley.Object;
 namespace Pathoschild.Stardew.FastAnimations.Handlers;
 
 /// <summary>Handles the use-totem animation.</summary>
-/// <remarks>See game logic in <see cref="SObject.performUseAction"/>.</remarks>
 internal sealed class UseTotemHandler : BaseAnimationHandler
 {
-    /*********
-    ** Public methods
-    *********/
-    /// <inheritdoc />
+    private readonly List<TemporaryAnimatedSprite> TemporarySprites = [];
+
     public UseTotemHandler(float multiplier)
         : base(multiplier) { }
 
-    /// <inheritdoc />
     public override bool TryApply(int playerAnimationId)
     {
         Farmer player = Game1.player;
         Item? totem = player.CurrentItem;
 
-        return
-            totem?.Name?.Contains("Totem") is true
-            && this.IsUsingTotem(player)
-            && this.ApplySkipsWhile(() =>
+        if (totem?.Name?.Contains("Totem") is not true || !this.IsUsingTotem(player))
+            return false;
+
+        ParsedItemData data = ItemRegistry.GetDataOrErrorItem(totem.QualifiedItemId);
+        Rectangle itemSourceRect = data.GetSourceRect();
+        Rectangle sprinklesArea = new(0, 10 * 64, 64 * 8, 128);
+        string animationsName = Game1.animationsName;
+
+        return this.ApplySkipsWhile(() =>
+        {
+            player.Update(Game1.currentGameTime, player.currentLocation);
+
+            this.CollectTemporarySprites(
+                player,
+                data.TextureName,
+                itemSourceRect,
+                animationsName,
+                sprinklesArea
+            );
+
+            foreach (TemporaryAnimatedSprite sprite in this.TemporarySprites)
             {
-                // player animation
-                player.Update(Game1.currentGameTime, player.currentLocation);
+                bool done = sprite.update(Game1.currentGameTime);
 
-                // animation of item thrown in the air
-                foreach (TemporaryAnimatedSprite sprite in this.GetTemporarySprites(player, totem).ToArray())
-                {
-                    bool done = sprite.update(Game1.currentGameTime);
-                    if (done)
-                        player.currentLocation.TemporarySprites.Remove(sprite);
-                }
+                if (done)
+                    player.currentLocation.TemporarySprites.Remove(sprite);
+            }
 
-                // rain totem
-                if (totem.QualifiedItemId == "(O)681")
-                    Game1.updatePause(Game1.currentGameTime);
+            if (totem.QualifiedItemId == "(O)681")
+                Game1.updatePause(Game1.currentGameTime);
 
-                return this.IsUsingTotem(player);
-            });
+            return this.IsUsingTotem(player);
+        });
     }
 
-
-    /*********
-    ** Private methods
-    *********/
-    /// <summary>Get the temporary animated sprites added as part of the use-totem animation.</summary>
-    /// <param name="player">The player being animated.</param>
-    /// <param name="totem">The totem being animated.</param>
-    /// <remarks>Derived from <see cref="SObject.performUseAction"/>.</remarks>
-    private IEnumerable<TemporaryAnimatedSprite> GetTemporarySprites(Farmer player, Item totem)
+    private void CollectTemporarySprites(
+        Farmer player,
+        string textureName,
+        Rectangle itemSourceRect,
+        string animationsName,
+        Rectangle sprinklesArea
+    )
     {
+        this.TemporarySprites.Clear();
+
         foreach (TemporaryAnimatedSprite sprite in player.currentLocation.TemporarySprites)
         {
-            ParsedItemData data = ItemRegistry.GetDataOrErrorItem(totem.QualifiedItemId);
+            bool isItemSprite =
+                sprite.textureName == textureName
+                && sprite.sourceRect == itemSourceRect;
 
-            // Item sprite
-            if (sprite.textureName == data.TextureName && sprite.sourceRect == data.GetSourceRect())
-                yield return sprite;
+            bool isSprinklesSprite =
+                sprite.textureName == animationsName
+                && sprite.sourceRect.Intersects(sprinklesArea);
 
-            // Sprinkles sprite
-            if (sprite.textureName == Game1.animationsName && sprite.sourceRect.Intersects(new Rectangle(0, 10 * 64, 64 * 8, 128)))
-                yield return sprite;
+            bool isRainTotemSprite =
+                sprite.initialParentTileIndex == 0;
 
-            // Rain totem sprite
-            if (sprite.initialParentTileIndex == 0)
-                yield return sprite;
+            if (isItemSprite || isSprinklesSprite || isRainTotemSprite)
+                this.TemporarySprites.Add(sprite);
         }
     }
 
-    /// <summary>Check whether the current player's animation is the animation of using totem.</summary>
-    /// <remarks>Derived from <see cref="SObject.performUseAction"/>.</remarks>
     private bool IsUsingTotem(Farmer player)
     {
         return player.FarmerSprite.currentAnimation is [{ frame: 57, milliseconds: 2000 }, ..];
