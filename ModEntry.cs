@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -15,33 +16,20 @@ namespace Pathoschild.Stardew.FastAnimations;
 /// <summary>The mod entry point.</summary>
 internal class ModEntry : Mod
 {
-    /*********
-    ** Fields
-    *********/
-    /// <summary>An arbitrary number which identifies the pause/unpause messages from Fast Animations.</summary>
     private const int MessageId = 918718254;
 
-    /// <summary>The mod configuration.</summary>
-    private ModConfig Config = null!; // set in Entry
+    private ModConfig Config = null!;
 
-    /// <summary>The animation handlers which skip or accelerate specific animations.</summary>
-    private IAnimationHandler[] Handlers = null!; // set in Entry
+    private IAnimationHandler[] Handlers = null!;
 
-    /// <summary>The <see cref="Handlers"/> filtered to those which need to be updated when the object list changes.</summary>
-    private IAnimationHandlerWithObjectList[] HandlersWithObjectList = null!; // set in Entry
+    private IAnimationHandlerWithObjectList[] HandlersWithObjectList = null!;
 
-    /// <summary>Whether to pause mod features.</summary>
     private readonly PerScreen<bool> ModPaused = new();
 
-
-    /*********
-    ** Public methods
-    *********/
-    /// <inheritdoc />
     public override void Entry(IModHelper helper)
     {
         I18n.Init(helper.Translation);
-        CommonHelper.RemoveObsoleteFiles(this, "FastAnimations.pdb"); // removed in 1.11.6
+        CommonHelper.RemoveObsoleteFiles(this, "FastAnimations.pdb");
 
         this.Config = helper.ReadConfig<ModConfig>();
         this.UpdateConfig();
@@ -54,14 +42,6 @@ internal class ModEntry : Mod
         helper.Events.World.ObjectListChanged += this.OnObjectListChanged;
     }
 
-
-    /*********
-    ** Private methods
-    *********/
-    /****
-    ** Events
-    ****/
-    /// <inheritdoc cref="IGameLoopEvents.GameLaunched" />
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {
         this.AddGenericModConfigMenu(
@@ -75,41 +55,37 @@ internal class ModEntry : Mod
         );
     }
 
-    /// <inheritdoc cref="IGameLoopEvents.SaveLoaded" />
     private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
     {
-        // initialize handlers
         foreach (IAnimationHandler handler in this.Handlers)
             handler.OnNewLocation(Game1.currentLocation);
     }
 
-    /// <inheritdoc cref="IPlayerEvents.Warped" />
     private void OnWarped(object? sender, WarpedEventArgs e)
     {
-        if (!Context.IsWorldReady || Game1.eventUp || !this.Handlers.Any() || !e.IsLocalPlayer)
+        if (!Context.IsWorldReady || Game1.eventUp || this.Handlers.Length == 0 || !e.IsLocalPlayer)
             return;
 
         foreach (IAnimationHandler handler in this.Handlers)
             handler.OnNewLocation(e.NewLocation);
     }
 
-    /// <inheritdoc cref="IWorldEvents.ObjectListChanged" />
     private void OnObjectListChanged(object? sender, ObjectListChangedEventArgs e)
     {
-        if (e.IsCurrentLocation)
-        {
-            foreach (IAnimationHandlerWithObjectList handler in this.HandlersWithObjectList)
-                handler.OnObjectListChanged(e);
-        }
+        if (!e.IsCurrentLocation || this.HandlersWithObjectList.Length == 0)
+            return;
+
+        foreach (IAnimationHandlerWithObjectList handler in this.HandlersWithObjectList)
+            handler.OnObjectListChanged(e);
     }
 
-    /// <inheritdoc cref="IGameLoopEvents.UpdateTicked" />
     private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
     {
-        if (!this.Handlers.Any() || this.ModPaused.Value)
+        if (this.Handlers.Length == 0 || this.ModPaused.Value)
             return;
 
         int playerAnimationId = Game1.player.FarmerSprite.currentSingleAnimation;
+
         foreach (IAnimationHandler handler in this.Handlers)
         {
             if (handler.TryApply(playerAnimationId))
@@ -117,7 +93,6 @@ internal class ModEntry : Mod
         }
     }
 
-    /// <inheritdoc cref="IInputEvents.ButtonsChanged" />
     private void OnButtonsChanged(object? sender, ButtonsChangedEventArgs e)
     {
         if (!Context.IsWorldReady)
@@ -127,11 +102,6 @@ internal class ModEntry : Mod
             this.SetModPausedWithNotification(!this.ModPaused.Value);
     }
 
-
-    /****
-    ** Methods
-    ****/
-    /// <summary>Apply the mod configuration if it changed.</summary>
     [MemberNotNull(nameof(ModEntry.Handlers))]
     private void UpdateConfig()
     {
@@ -139,6 +109,7 @@ internal class ModEntry : Mod
         this.HandlersWithObjectList = this.Handlers.OfType<IAnimationHandlerWithObjectList>().ToArray();
 
         GameLocation location = Game1.currentLocation;
+
         if (location != null)
         {
             foreach (IAnimationHandler handler in this.Handlers)
@@ -146,27 +117,28 @@ internal class ModEntry : Mod
         }
     }
 
-    /// <summary>Set whether the mod features are paused (so animations play at default speeds), and show a HUD notification if it changes.</summary>
-    /// <param name="paused">Whether the mod features should be paused.</param>
     private void SetModPausedWithNotification(bool paused)
     {
         if (this.ModPaused.Value == paused)
             return;
 
-        // set value
         this.ModPaused.Value = paused;
 
-        // show UI message
         string keybind = this.Config.PauseModKey.ToString();
+
         string message = paused
             ? I18n.ModPaused(keybind: keybind)
             : I18n.ModUnpaused(keybind: keybind);
 
         Game1.hudMessages.RemoveAll(p => p.number == ModEntry.MessageId);
-        CommonHelper.ShowInfoMessage(message, duration: 1000, number: ModEntry.MessageId);
+
+        CommonHelper.ShowInfoMessage(
+            message,
+            duration: 1000,
+            number: ModEntry.MessageId
+        );
     }
 
-    /// <summary>Get the enabled animation handlers.</summary>
     private IEnumerable<IAnimationHandler> GetHandlers(ModConfig config)
     {
         // player animations
